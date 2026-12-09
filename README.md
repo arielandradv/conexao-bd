@@ -1,150 +1,96 @@
-# CRUD no Jupyter Notebook: passo-a-passo
+# Portal de Transparência e Participação Cidadã — FBD (UFC 2026.2)
 
-Repositório: https://github.com/liviaalmada/conexao-bd.git
+Repositório da Segunda Entrega do projeto da disciplina **Fundamentos de Bancos de Dados** (Prof.ª Lívia Almada — Turma T04).
 
-Tutorial em vídeo: 
-https://youtu.be/ixW90j1OKSc?si=53Xc-iBEQliYYrtq
+* **Tema:** Portal de Transparência e Participação Cidadã (Controle Social e Transparência Pública)
+* **Equipe:**
+  * **Ariel Andrade** (`RF11`–`RF20`)
+  * **Moaci Costa** (`RF01`–`RF10`)
 
-Outros vídeos:https://youtu.be/uGx9DCFFHu0
+---
 
-A função deste tutorial é guiá-lo na utilização de uma ferramenta CRUD pré preparada para o trabalho da disciplina de Fundamentos de Bancos de Dados.
+## 📁 Estrutura do Repositório (Contribuições Identificadas)
 
-Note que os exemplos de SQL e BD utilizados são simples e servem para fins de tutorial. Você deve modificar o código de forma que funcione com o seu próprio Banco de Dados.
-
-# Pré-requisitos
-
-1. Python
-2. Jupyter Notebook
-3. ipykernel (caso deseje executar os códigos no VS Code)
-4. Ter um Banco de Dados definido e executando no Postgres 
-
-# Passo-a-passo
-
-1. Acesse [https://github.com/liviaalmada/conexao-bd.git](https://github.com/liviaalmada/conexao-bd.git) e faça um fork do repositório no seu próprio GitHub
-2. Use git e faça um clone local na sua máquina do repositório que você acabou de adicionar ao seu próprio GitHub
-3. Abra o repositório em algum editor de código (Usarei VS Code)
-4. Acesse a pasta “python”
-5. Execute no terminal:
-    
-    Se estiver usando Linux / MacOS ou WSL:
-    
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    ```
-    
-    Se estiver usando Windows:
-    
-    ```markdown
-    python -m venv venv
-    venv\Scripts\activate
-    ```
-    
-6. Verifique se o conteúdo do arquivo requirements.txt é:
-
-```
-txt
-pandas
-sqlalchemy
-psycopg2-binary
-panel
-python-dotenv
+```text
+conexao-bd/
+├── sql/
+│   ├── schema.sql                       # DDL completo (25 tabelas, constraints CHECK/UNIQUE/FK e 2 views)
+│   └── seed.sql                         # Povoamento inicial para testes em instalação limpa
+├── python/
+│   ├── CRUD-usuario-ariel.ipynb         # Interface CRUD individual — Ariel Andrade (tabela usuario)
+│   ├── CRUD-orgao-moaci.ipynb           # Interface CRUD individual — Moaci Costa (a ser adicionada)
+│   ├── CRUD-panel.ipynb                 # Template original da disciplina
+│   ├── requirements.txt                 # Dependências Python
+│   └── .env-example                     # Modelo de variáveis de ambiente
+├── docs/                                # Diagramas (.drawio / PDFs) e Relatório da Etapa 2
+├── GUIA_MOACI.md                        # Guia passo a passo de configuração para o colaborador
+└── README.md
 ```
 
-1. Execute
+---
 
-```bash
+## ⚙️ Pré-requisitos
+
+* **Python 3.10+** e `ipykernel`
+* **PostgreSQL 16+** (com pgAdmin 4 ou `psql`)
+* **Git**
+
+---
+
+## 🚀 Como Configurar e Executar do Zero
+
+### 1. Clonar o repositório (Windows)
+Como o template original contém `assets/con.png` (nome reservado no Windows), use os comandos abaixo no PowerShell para clonar sem erros:
+
+```powershell
+git clone https://github.com/arielandradv/conexao-bd.git
+cd conexao-bd
+git config core.protectNTFS false
+git restore --source=HEAD -- README.md jdbc-dao python sql docs GUIA_MOACI.md
+git reset
+```
+
+### 2. Criar e povoar o banco de dados no PostgreSQL
+1. No **pgAdmin 4** (ou terminal `psql`), crie um banco vazio chamado **`portal_transparencia`**.
+2. Execute o script **`sql/schema.sql`** (cria todas as 25 tabelas, chaves primárias/estrangeiras, restrições de integridade e 2 views).
+3. Execute o script **`sql/seed.sql`** (insere os dados iniciais em todas as tabelas e valida as views).
+
+### 3. Configurar o ambiente Python e o `.env`
+Entre na pasta `python`, crie o ambiente virtual e instale as dependências:
+
+```powershell
+cd python
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip install ipykernel
 ```
 
-## Conectando com o BD
+Crie o arquivo **`python/.env`** (baseado em `.env-example`) com as credenciais do seu PostgreSQL local:
 
-1. Crie um arquivo .env
-    1. Insira as credenciais do seu BD
-        
-        DB_HOST=localhost 
-        DB_NAME=fbd-conexao (nome do seu Banco)
-        DB_USER=postgres
-        DB_PASS=root (senha para acessar o Banco)
-        
-    2. Garanta que o “.env” esteja no arquivo **.gitignore**, para que seus dados e sua senha não sejam expostos ao subir no GitHub
-
-<aside>
-🔎
-
-Estre trecho é responsável por usar as variáveis de ambiente que foram definidas e realizar a conexão direta com o BD
-
-![estabelencendo conexão com psycopg2](assets/con.png)
-
-estabelencendo conexão com psycopg2
-
-![criando uma engine com sqlalchemy ](assets/cnx.png)
-
-criando uma engine com sqlalchemy 
-
-</aside>
-
-## Executando
-
-```bash
-panel serve CRUD-(nome).ipynb --autoreload --show
+```env
+DB_HOST=localhost
+DB_NAME=portal_transparencia
+DB_USER=postgres
+DB_PASS=sua_senha_aqui
 ```
 
-# Personalizando o seu código
+### 4. Executar as Interfaces CRUD Individuais
 
-Note que, no arquivo **CRUD-panel.ipynb**, existem formas de se manipular os dados do BD que foi usado como exemplo, que possui atributos como **Nome**, **CPF**, **Data de nascimento**…
+* **Interface do Ariel Andrade (`usuario`):**
+  ```powershell
+  panel serve CRUD-usuario-ariel.ipynb --autoreload --show
+  ```
+* **Interface do Moaci Costa:**
+  ```powershell
+  panel serve CRUD-<tabela>-moaci.ipynb --autoreload --show
+  ```
 
-O seu objetivo aqui é realizar as alterações necessárias para que fique com a cara do seu próprio Banco de Dados.
+---
 
-# Crie um arquivo CRUD-(nome).ipynb para cada tabela do seu BD
+## 👥 Divisão das Contribuições
 
-## Atributos
-
-No trecho abaixo, ficarão os campos dos atributos da tabela
-
-![Atributos da tabela Pessoa ](assets/code.png)
-
-Atributos da tabela Pessoa 
-
-## Botões
-
-O trecho a seguir você não precisará alterar, pois ele serve para mostrar botões na interface que realizarão cada uma das tarefas Consultar, Inserir, Excluir e Atualizar.
-
-![bttns.png](assets/bttns.png)
-
-<aside>
-🔎
-
-### Como o código assimila as funções ao seu botão específico?
-
-Indicando que a ordem dos botões será Consultar, Inserir, Atualizar e Excluir e chamando a função table_creator para que ela chame a função correta.
-
-![Usando ***bind*** para vincular aos botões](assets/bind.png)
-
-Usando ***bind*** para vincular aos botões
-
-Na função table_creator, a ordem estabelecida acima é obedecida e então a função correta para realizar a tarefa é chamada
-
-![descobrindo qual botão foi apertado de acordo com o que foi anexado no ***bind*** e chamando a função correta](assets/table_creator.png)
-
-descobrindo qual botão foi apertado de acordo com o que foi anexado no ***bind*** e chamando a função correta
-
-Por fim, é necessário montar o layout da interface para que apareça corretamente na hora da execução
-
-![montando *layout*](assets/montando_interface.png)
-
-montando *layout*
-
-</aside>
-
-# Resumo
-
-Para cada tabela, um arquivo .ipynb que deve conter as informações:
-
-| O que mudar | Onde |
-| --- | --- |
-| Nome do arquivo | `CRUD-suatabela.ipynb` |
-| Widgets de entrada | Trocar `nome`, `cpf`, `datanasc`, `sexo`, `salario` pelos atributos reais da sua tabela |
-| Queries SQL | `select * from pessoa`, `insert into pessoa(...)`, etc.  alterar com os nomes da sua tabela e colunas |
-| Botões | **Não precisa mudar** |
-| `table_creator` / `pn.bind` | **Não precisa mudar** |
+| Integrante | Contribuições Coletivas e Individuais |
+| :--- | :--- |
+| **Ariel Andrade** | Modelagem ER e mapeamento relacional do módulo de Usuários/Herança, Participação Cidadã, Moderação e Documentos (`RF11`–`RF20`); revisão dos scripts `schema.sql` e `seed.sql`; **interface individual `CRUD-usuario-ariel.ipynb`** com validações de campos obrigatórios, e-mail único, senha ≥ 8 caracteres e integridade referencial (`FK`/`RN25`). |
+| **Moaci Costa** | Modelagem ER e mapeamento relacional do módulo Institucional, Projetos, Localidades, Financeiro e Contratos (`RF01`–`RF10`); revisão do esquema relacional e povoamento; **interface individual CRUD** em tabela distinta do projeto (`orgao` ou `projeto`). |

@@ -288,12 +288,12 @@ CREATE TABLE manifestacao (
     )
 );
 
--- Atributo multivalorado: anexos (RF16)
+-- Atributo multivalorado: anexos (RF16) - Passo 6: chave composta (PK do dono + atributo)
 CREATE TABLE manifestacao_anexo (
-    id_anexo                SERIAL PRIMARY KEY,
     protocolo_manifestacao  VARCHAR(40)  NOT NULL
                             REFERENCES manifestacao (protocolo) ON DELETE CASCADE ON UPDATE CASCADE,
-    arquivo                 VARCHAR(300) NOT NULL
+    arquivo                 VARCHAR(300) NOT NULL,
+    PRIMARY KEY (protocolo_manifestacao, arquivo)
 );
 
 -- Entidade fraca: historico de tramitacao (RF17)

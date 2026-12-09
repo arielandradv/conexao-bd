@@ -119,9 +119,9 @@ INSERT INTO manifestacao (protocolo, id_cidadao, id_projeto, tipo, assunto, desc
 ('PROT-2026-0001', 1,    1, 'reclamacao', 'Poeira excessiva no trecho 2', 'Solicito caminhão pipa para reduzir poeira durante a obra.', CURRENT_TIMESTAMP - INTERVAL '40 days', FALSE, 'aberta'),
 ('PROT-2026-0002', NULL, 2, 'elogio',     'Agilidade na entrega da UPA',  'A reforma ficou excelente e dentro do prazo.',              CURRENT_TIMESTAMP - INTERVAL '10 days', TRUE,  'respondida');
 
-INSERT INTO manifestacao_anexo (id_anexo, protocolo_manifestacao, arquivo) VALUES
-(1, 'PROT-2026-0001', 'uploads/foto_poeira_trecho2.jpg'),
-(2, 'PROT-2026-0002', 'uploads/foto_upa_inaugurada.jpg');
+INSERT INTO manifestacao_anexo (protocolo_manifestacao, arquivo) VALUES
+('PROT-2026-0001', 'uploads/foto_poeira_trecho2.jpg'),
+('PROT-2026-0002', 'uploads/foto_upa_inaugurada.jpg');
 
 INSERT INTO tramitacao (protocolo_manifestacao, n_sequencial, id_servidor, data_tramitacao, texto_resposta, nova_situacao) VALUES
 ('PROT-2026-0002', 1, 3, CURRENT_TIMESTAMP - INTERVAL '5 days', 'Agradecemos o registro. Seguimos monitorando os servicos.', 'respondida');
@@ -137,7 +137,6 @@ SELECT setval(pg_get_serial_sequence('fornecedor', 'id'), COALESCE((SELECT MAX(i
 SELECT setval(pg_get_serial_sequence('despesa', 'id'), COALESCE((SELECT MAX(id) FROM despesa), 1));
 SELECT setval(pg_get_serial_sequence('documento', 'id'), COALESCE((SELECT MAX(id) FROM documento), 1));
 SELECT setval(pg_get_serial_sequence('comentario', 'id'), COALESCE((SELECT MAX(id) FROM comentario), 1));
-SELECT setval(pg_get_serial_sequence('manifestacao_anexo', 'id_anexo'), COALESCE((SELECT MAX(id_anexo) FROM manifestacao_anexo), 1));
 
 COMMIT;
 
